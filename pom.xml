@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>io.github.luvml</groupId>
+    <artifactId>luvtea-maven-plugin</artifactId>
+    <version>2.6-SNAPSHOT</version>
+    <packaging>maven-plugin</packaging>
+    <name>luvtea-maven-plugin</name>
+    <description>luvtea:dev - a development loop for TeaVM apps: compiles what changed, rebuilds only the bundles that use it (unminified, incremental, in a JVM that stays running), and reloads the browser or the browser extension.</description>
+    <url>https://github.com/luvml/luvtea-maven-plugin</url>
+    <licenses>
+        <license>
+            <name>Apache License, Version 2.0</name>
+            <url>https://www.apache.org/licenses/LICENSE-2.0.txt</url>
+        </license>
+    </licenses>
+
+    <properties>
+        <maven.compiler.release>21</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <maven.version>3.9.16</maven.version>
+        <plugin-tools.version>3.16.0</plugin-tools.version>
+        <teavm.version>0.17.0</teavm.version>
+        <datahelper.version>2.0</datahelper.version>
+    </properties>
+
+    <dependencies>
+        <dependency><groupId>org.apache.maven</groupId><artifactId>maven-plugin-api</artifactId><version>${maven.version}</version><scope>provided</scope></dependency>
+        <dependency><groupId>org.apache.maven</groupId><artifactId>maven-core</artifactId><version>${maven.version}</version><scope>provided</scope></dependency>
+        <dependency><groupId>org.apache.maven.plugin-tools</groupId><artifactId>maven-plugin-annotations</artifactId><version>${plugin-tools.version}</version><scope>provided</scope></dependency>
+        <dependency><groupId>org.teavm</groupId><artifactId>teavm-tooling</artifactId><version>${teavm.version}</version></dependency>
+        <dependency><groupId>org.teavm</groupId><artifactId>teavm-classlib</artifactId><version>${teavm.version}</version></dependency>
+        <dependency><groupId>com.fasterxml.jackson.core</groupId><artifactId>jackson-databind</artifactId><version>2.22.4</version></dependency>
+        <dependency><groupId>io.github.datapotter</groupId><artifactId>datapotter-datahelper-base</artifactId><version>${datahelper.version}</version></dependency>
+        <dependency><groupId>io.github.datapotter</groupId><artifactId>datapotter-datahelper-annotations</artifactId><version>${datahelper.version}</version><scope>provided</scope></dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.14.0</version>
+                <configuration>
+                    <annotationProcessorPaths>
+                        <path><groupId>io.github.datapotter</groupId><artifactId>datapotter-datahelper-processor</artifactId><version>${datahelper.version}</version></path>
+                    </annotationProcessorPaths>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-plugin-plugin</artifactId>
+                <version>${plugin-tools.version}</version>
+                <configuration><goalPrefix>luvtea</goalPrefix></configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>
