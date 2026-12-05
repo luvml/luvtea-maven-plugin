@@ -3,7 +3,7 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>io.github.luvml</groupId>
     <artifactId>luvtea-maven-plugin</artifactId>
-    <version>2.6</version>
+    <version>2.7-SNAPSHOT</version>
     <packaging>maven-plugin</packaging>
     <name>luvtea-maven-plugin</name>
     <description>luvtea:dev - a development loop for TeaVM apps: compiles what changed, rebuilds only the bundles that use it (unminified, incremental, in a JVM that stays running), and reloads the browser or the browser extension.</description>

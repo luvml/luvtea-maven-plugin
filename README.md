@@ -18,7 +18,7 @@ Declare the plugin in the pom of the module with the TeaVM executions:
     <plugin>
         <groupId>io.github.luvml</groupId>
         <artifactId>luvtea-maven-plugin</artifactId>
-        <version>2.6-SNAPSHOT</version>
+        <version>2.6</version>
     </plugin>
 
 and run `mvn luvtea:dev` in that module. Type `r` and Enter to rebuild everything, `q` and Enter to stop. The dev build is unminified and carries the reload script, so run `mvn package` before you ship the output.
