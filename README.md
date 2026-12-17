@@ -13,15 +13,19 @@ Then it watches the sources. On save it compiles the saved files with javac in t
 
 ## Use
 
-Declare the plugin in the pom of the module with the TeaVM executions:
+Declare the plugin in the pom of the module with the TeaVM executions (the [luvtea README](https://github.com/luvml/luvtea#build-it) has a complete pom to start from):
 
-    <plugin>
-        <groupId>io.github.luvml</groupId>
-        <artifactId>luvtea-maven-plugin</artifactId>
-        <version>2.6</version>
-    </plugin>
+```xml
+<plugin>
+    <groupId>io.github.luvml</groupId>
+    <artifactId>luvtea-maven-plugin</artifactId>
+    <version>2.6</version>
+</plugin>
+```
 
 and run `mvn luvtea:dev` in that module. Type `r` and Enter to rebuild everything, `q` and Enter to stop. The dev build is unminified and carries the reload script, so run `mvn package` before you ship the output.
+
+**Requires:** JDK 21+ and a project on TeaVM 0.17.0, the version this plugin compiles with; it warns when the two differ.
 
 Options (`<configuration>` or `-D`):
 
@@ -45,6 +49,11 @@ A browser extension with six bundles (16 cores, JDK 25, TeaVM 0.17.0):
 - after that, saving one file of an extension page: about 1.3 s until the new bundle is written and the reload is sent (javac 0.2 s, TeaVM 0.7 s); the page shows it about 1.7 s after the save
 - saving a class that four bundles use: 1.5 to 2.2 s, the four rebuilt in parallel, the extension reloaded
 
+## Related Projects
+
+- **[luvtea](https://github.com/luvml/luvtea)** — luvml views running in the browser
+- **[luvml](https://github.com/luvml/luvml)** — the HTML DSL they are written in
+
 ## License
 
-Apache License 2.0.
+Apache License 2.0 — see [LICENSE](LICENSE).
